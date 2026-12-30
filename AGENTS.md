@@ -13,3 +13,11 @@ Rscript --vanilla -e 'source("R/split_chromosomes_run.R"); source("R/condense_gr
 
 The focused command checks these two source files. The package-wide
 rworkflows checks on pull requests also exercise integration and packaging.
+
+When changing pooled peak argument handling, run the argument forwarding
+test separately from the MACSr integration test. Leave the latter enabled.
+The forwarding test uses a local capture function and requires no files.
+
+```sh
+Rscript --vanilla -e 'source("R/check_groups.R"); source("R/messager.R"); source("R/pooled_peaks.R"); testthat::test_file("tests/testthat/test-pooled_options.R", stop_on_failure=TRUE)'
+```
