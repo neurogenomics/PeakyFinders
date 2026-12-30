@@ -23,17 +23,19 @@
 condense_granges <- function(gr,
                              split_chromosomes = FALSE){ 
     grlist <- split_chromosomes_run(query_granges = gr)
-    grc <- mapply(grlist, FUN=function(x){ 
-        gr_str <-  paste0(
-            as.character(unique(GenomicRanges::seqnames(x))),
-            ":",
-            min(GenomicRanges::start(x)),
-            "-",
-            max(GenomicRanges::end(x))
-        )
-        # print(gr_str)
-        GenomicRanges::GRanges(gr_str)
-    }) |> GenomicRanges::GRangesList() 
-    if(isFALSE(split_chromosomes)) grc <- unlist(grc)
+    # Compressed range lists compute one minimum and maximum per sequence.
+    # Parse all bounds at once to preserve the original strand and metadata
+    # handling without constructing a separate GRanges for each chromosome.
+    bounds <- paste0(
+        names(grlist), ":",
+        min(GenomicRanges::start(grlist)), "-",
+        max(GenomicRanges::end(grlist)),
+        recycle0 = TRUE
+    )
+    grc <- GenomicRanges::GRanges(bounds)
+    if (!isFALSE(split_chromosomes)) {
+        grc <- GenomicRanges::split(grc, seq_along(grc))
+    }
+    names(grc) <- names(grlist)
     return(grc)
 }

@@ -1,3 +1,11 @@
+# PeakyFinders development version
+
+## Performance
+
+* `condense_granges()` batches chromosome bounds when constructing query
+  ranges. This also applies to `import_peaks(split_chromosomes = TRUE)`.
+  The query limits, sequence order and output formats are unchanged.
+
 # PeakyFinders 0.99.4
 
 ## New features
