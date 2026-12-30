@@ -31,6 +31,20 @@ jobs:
           r: latest
           bioc: release
     steps:
+    - name: Set the Linux CRAN source mirror
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        # rworkflows appends its library path to this container profile.
+        cat >> "$HOME/.Rprofile" <<'RPROFILE'
+
+        local({
+          repos <- getOption("repos")
+          repos["CRAN"] <- "https://cran.ma.imperial.ac.uk"
+          options(repos = repos)
+        })
+        RPROFILE
+        Rscript -e 'stopifnot(identical(getOption("repos")[["CRAN"]], "https://cran.ma.imperial.ac.uk"))'
     - uses: neurogenomics/rworkflows@master
       with:
         run_bioccheck: ${{ false }}
