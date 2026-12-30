@@ -4,9 +4,7 @@ author: "<h4>Authors: <i>`r auths <- eval(parse(text = gsub('person','c',read.dc
 date: "<h4>Vignette updated: <i>`r format( Sys.Date(), '%b-%d-%Y')`</i></h4>"
 output:
   BiocStyle::html_document:
-    md_extensions: [ 
-      "-autolink_bare_uris" 
-    ]
+    md_extensions: ["-autolink_bare_uris"]
 vignette: >
     %\VignetteIndexEntry{docker} 
     %\usepackage[utf8]{inputenc}
