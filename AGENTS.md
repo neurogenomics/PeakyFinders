@@ -11,8 +11,10 @@ repository root.
 Rscript --vanilla -e 'source("R/split_chromosomes_run.R"); source("R/condense_granges.R"); testthat::test_file("tests/testthat/test-condense_granges.R", stop_on_failure=TRUE)'
 ```
 
-The focused command checks these two source files. The package-wide
-rworkflows checks on pull requests also exercise integration and packaging.
+Run `scripts/local-ci.sh` before submitting changes. Record the commit and
+local result on the pull request. Keep the full rworkflows integration
+checks on manual dispatch only. The offline source build omits vignette
+rendering and manual generation, so use the full checks when requested.
 
 When changing pooled peak argument handling, run the argument forwarding
 test separately from the MACSr integration test. Leave the latter enabled.

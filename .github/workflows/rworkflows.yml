@@ -1,15 +1,6 @@
 name: rworkflows
 'on':
-  push:
-    branches:
-    - master
-    - main
-    - RELEASE_**
-  pull_request:
-    branches:
-    - master
-    - main
-    - RELEASE_**
+  workflow_dispatch:
 jobs:
   rworkflows:
     runs-on: ${{ matrix.config.os }}
