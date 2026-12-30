@@ -30,3 +30,34 @@ test_that("condense_granges works", {
     testthat::expect_true(methods::is(gr3, "GRangesList"))
     testthat::expect_equal(length(gr3), 2)
 })
+
+test_that("chromosome bounds ignore strand and retain only used sequence levels", {
+    gr <- GenomicRanges::GRanges(
+        c("chr3:12-13:+", "chr1:22-23:-", "chr3:3-6:-", "chr1:22-23:-",
+          "chr2:9-8", "unused:1-2"),
+        score = 1:6
+    )
+    names(gr) <- paste0("row", seq_along(gr))
+    # Present the first chromosome last to distinguish sequence-level order
+    # from encounter order and alphabetic sorting.
+    gr <- gr[c(2, 5, 3, 4, 1)]
+    expected <- GenomicRanges::GRanges(c("chr3:3-13", "chr1:22-23", "chr2:9-8"))
+    expected_list <- GenomicRanges::GRangesList(
+        chr3 = expected[1], chr1 = expected[2], chr2 = expected[3]
+    )
+    names(expected) <- c("chr3", "chr1", "chr2")
+    testthat::expect_identical(condense_granges(gr), expected)
+    testthat::expect_identical(condense_granges(gr, TRUE), expected_list)
+})
+
+test_that("empty queries and single chromosomes preserve their return shapes", {
+    gr <- GenomicRanges::GRanges("chr10:4-8:-")
+    empty <- gr[0]
+    empty_list <- GenomicRanges::GRangesList()
+    names(empty_list) <- character()
+    testthat::expect_identical(condense_granges(empty), unlist(empty_list))
+    testthat::expect_identical(condense_granges(empty, TRUE), empty_list)
+    expected <- GenomicRanges::GRangesList(chr10 = GenomicRanges::GRanges("chr10:4-8"))
+    testthat::expect_identical(condense_granges(gr), unlist(expected))
+    testthat::expect_identical(condense_granges(gr, TRUE), expected)
+})

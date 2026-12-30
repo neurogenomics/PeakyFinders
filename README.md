@@ -88,6 +88,14 @@ encode_metadata <- search_encode(
 
 ### [Getting started](https://neurogenomics.github.io/PeakyFinders/articles/peakyfinders)
 
+## Local checks
+
+Run `scripts/local-ci.sh` with R, GenomicRanges, testthat and Pandoc on
+your machine. It parses both vignettes and the R sources, runs the offline
+chromosome and pooled option tests, and creates a temporary source archive.
+The full package workflow, including vignette rendering and integration
+tests, is available by manual dispatch only.
+
 ## Citation
 
 If you use PeakyFinders, please cite:

@@ -1,3 +1,17 @@
+# PeakyFinders development version
+
+## Performance
+
+* `condense_granges()` batches chromosome bounds when constructing query
+  ranges. This also applies to `import_peaks(split_chromosomes = TRUE)`.
+  The query limits, sequence order and output formats are unchanged.
+
+## Bug fixes
+
+* `pooled_peaks()` leaves the MACSr cutoff analysis switch at its boolean
+  default when no cutoff is requested. This avoids a type error in MACS3
+  3.1.0. Explicit options and SEACR controls still pass through unchanged.
+
 # PeakyFinders 0.99.4
 
 ## New features

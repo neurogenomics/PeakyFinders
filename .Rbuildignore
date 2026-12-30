@@ -15,3 +15,6 @@ Dockerfile
 node_modules$
 package-lock\.json$
 package\.json$
+
+^AGENTS\.md$
+^scripts/local-ci\.sh$
