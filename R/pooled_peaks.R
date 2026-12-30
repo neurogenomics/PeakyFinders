@@ -5,6 +5,11 @@
 #' @param bam_files One or more BAM files.
 #' @param groups A character vector of the same length as \code{bam_files}
 #' defining how to group files when calling consensus peaks.
+#' @param cutoff For \code{method = "MACSr"}, leave this \code{NULL}
+#' to use the \code{MACSr::callpeak} defaults. Set \code{cutoff_analysis}
+#' explicitly through \code{...} to request a cutoff report. Non-null
+#' \code{cutoff} values are forwarded as supplied for compatibility.
+#' For \code{method = "SEACR"}, this is passed as \code{control}.
 #' @param method Method to call consensus peaks with:
 #' \itemize{
 #' \item{"MACSr : }{Call consensus peaks by merging groups of BAM files with 
@@ -58,12 +63,17 @@ pooled_peaks <- function(bam_files,
                  v=verbose) 
         #### Call peaks ####
         if(method=="macsr"){  
-            peaks <- pooled_peaks_macsr(bam_files=bfiles,
-                                        outdir=outdir,
-                                        g=g, 
-                                        cutoff=cutoff,
-                                        verbose=verbose,
-                                        ...) 
+            # Passing cutoff = NULL partially matches cutoff_analysis
+            # in MACSr::callpeak and overrides its boolean default.
+            call_macs <- function(...) {
+                pooled_peaks_macsr(bam_files = bfiles, outdir = outdir,
+                                   g = g, verbose = verbose, ...)
+            }
+            peaks <- if (is.null(cutoff)) {
+                call_macs(...)
+            } else {
+                call_macs(cutoff = cutoff, ...)
+            }
         } else if(method=="seacr") {
             peaks <- pooled_peaks_seacr(bam_files=bfiles,
                                         outdir=outdir, 

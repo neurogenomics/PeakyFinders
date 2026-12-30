@@ -22,23 +22,11 @@ defining how to group files when calling consensus peaks.}
 
 \item{outdir}{Directory to save results to.}
 
-\item{cutoff}{\itemize{
-\item{when \code{method="MACSr"} : }{
-Passed to \code{cutoff} argument.
-Cutoff depends on which method you used for score track.
- If the file contains pvalue scores from MACS3, score 5 means pvalue 1e-5.
- If \code{NULL}, a reasonable \code{cutoff} value will be inferred 
- through a \code{cutoff_analysis}. 
-}
-\item{when \code{method="SEACR"} : }{
-Passed to \code{control} argument.
-Control (IgG) data bedgraph file to generate an empirical
-threshold for peak calling.
-Alternatively, a numeric threshold n between 0 and 1 returns the top n
-fraction of peaks based on total signal within peaks 
-(default: \code{0.05}).
-}
-}}
+\item{cutoff}{For \code{method = "MACSr"}, leave this \code{NULL}
+to use the \code{MACSr::callpeak} defaults. Set \code{cutoff_analysis}
+explicitly through \code{...} to request a cutoff report. Non-null
+\code{cutoff} values are forwarded as supplied for compatibility.
+For \code{method = "SEACR"}, this is passed as \code{control}.}
 
 \item{method}{Method to call consensus peaks with:
 \itemize{
